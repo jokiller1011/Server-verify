@@ -1,127 +1,273 @@
+/* ==========================================================
+   Vesper Verification: frosted glass theme
+   ========================================================== */
+
 :root {
-    --bg-color: #0f1115;
-    --card-bg: rgba(30, 35, 45, 0.75);
-    --text-main: #e2e8f0;
-    --text-muted: #94a3b8;
-    --accent: #3b82f6;
+    --text-main: #f1f5f9;
+    --text-muted: rgba(226, 232, 240, 0.72);
+    --accent: #60a5fa;
+    --accent-strong: #3b82f6;
+    --success: #34d399;
+    --danger: #f87171;
+
+    /* glass surfaces */
+    --glass-bg: rgba(18, 22, 30, 0.52);
+    --glass-bg-soft: rgba(255, 255, 255, 0.07);
+    --glass-bg-hover: rgba(255, 255, 255, 0.12);
+    --glass-border: rgba(255, 255, 255, 0.18);
+    --glass-border-soft: rgba(255, 255, 255, 0.14);
+    --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+
+    --radius-lg: 20px;
+    --radius-md: 12px;
 }
 
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+/* ---------- Page ---------- */
+
 body {
+    margin: 0;
+    padding: 1rem;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--text-main);
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #0b0d12;
     background-image: url('background.png');
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
     background-attachment: fixed;
-    color: var(--text-main);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
-    margin: 0;
+    -webkit-font-smoothing: antialiased;
 }
+
+/* soft vignette so the glass always has something to sit on */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(ellipse at center, rgba(0, 0, 0, 0.22) 0%, rgba(0, 0, 0, 0.55) 100%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* ---------- Glass card ---------- */
 
 .card {
-    background-color: var(--card-bg);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    padding: 2.5rem;
-    border-radius: 12px;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.7);
+    position: relative;
+    z-index: 1;
     width: 100%;
     max-width: 420px;
+    padding: 2.5rem 2rem 2rem;
     text-align: center;
-    border: 1px solid rgba(45, 55, 72, 0.5);
+    background: var(--glass-bg);
+    -webkit-backdrop-filter: blur(22px) saturate(150%);
+    backdrop-filter: blur(22px) saturate(150%);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.45),
+        var(--glass-highlight);
+    animation: card-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
-/* Square logo, no circle crop */
+@keyframes card-in {
+    from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* ---------- Logo ---------- */
+
 .profile-icon {
-    width: 100px;
-    height: 100px;
+    width: 96px;
+    height: 96px;
+    margin-bottom: 1.1rem;
+    border-radius: 22px;
     object-fit: contain;
-    margin-bottom: 1rem;
-    border-radius: 0;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+    background: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    box-shadow:
+        0 0 0 5px rgba(255, 255, 255, 0.14),
+        0 8px 22px rgba(0, 0, 0, 0.45);
 }
 
-h1 { margin-top: 0; font-size: 1.5rem; }
-p { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem; }
+/* ---------- Text ---------- */
+
+h1 {
+    margin: 0 0 0.4rem;
+    font-size: 1.55rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+
+p {
+    margin: 0 0 1.5rem;
+    color: var(--text-muted);
+    font-size: 0.92rem;
+    line-height: 1.5;
+}
+
+/* ---------- Input ---------- */
 
 input {
     width: 100%;
-    padding: 12px;
-    margin-bottom: 1.5rem;
-    background-color: rgba(15, 17, 21, 0.8);
-    border: 1px solid #334155;
-    border-radius: 6px;
-    color: white;
+    padding: 0.85rem 1rem;
+    margin-bottom: 1.25rem;
+    color: #fff;
     font-size: 1rem;
-    box-sizing: border-box;
+    font-family: inherit;
+    background: var(--glass-bg-soft);
+    border: 1px solid var(--glass-border-soft);
+    border-radius: var(--radius-md);
+    box-shadow: var(--glass-highlight);
+    transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
 }
-input:focus { outline: none; border-color: var(--accent); }
+
+input::placeholder {
+    color: rgba(226, 232, 240, 0.5);
+}
+
+input:hover {
+    background: var(--glass-bg-hover);
+}
+
+input:focus {
+    outline: none;
+    background: var(--glass-bg-hover);
+    border-color: var(--accent);
+    box-shadow:
+        0 0 0 3px rgba(96, 165, 250, 0.25),
+        var(--glass-highlight);
+}
+
+/* ---------- Captcha (transparent glass) ---------- */
 
 .captcha-container {
     display: flex;
     justify-content: center;
-    margin-bottom: 1.5rem;
     min-height: 80px;
+    margin-bottom: 1.25rem;
 }
 
-/* Opaque CAP widget so it stands out */
 cap-widget {
-    --cap-background: rgba(15, 17, 21, 0.95);
-    --cap-border-color: #334155;
-    --cap-border-radius: 8px;
-    --cap-color: #e2e8f0;
-    --cap-checkbox-background: #0f1115;
-    --cap-checkbox-border: 1px solid #475569;
-    --cap-checkbox-border-radius: 4px;
-    --cap-spinner-color: #3b82f6;
-    --cap-spinner-background-color: #0f1115;
+    display: block;
+    width: 100%;
+
+    /* the widget itself: see-through, same glass as the card */
+    --cap-widget-width: 100%;
+    --cap-background: var(--glass-bg-soft);
+    --cap-border-color: var(--glass-border-soft);
+    --cap-border-radius: var(--radius-md);
+    --cap-color: var(--text-main);
+    --cap-font: inherit;
+    --cap-opacity-hover: 1;
+
+    /* checkbox */
+    --cap-checkbox-background: rgba(255, 255, 255, 0.10);
+    --cap-checkbox-border: 1px solid rgba(255, 255, 255, 0.40);
+    --cap-checkbox-border-radius: 6px;
+
+    /* spinner */
+    --cap-spinner-color: var(--accent);
+    --cap-spinner-background-color: rgba(255, 255, 255, 0.18);
 }
+
+/* ---------- Button ---------- */
 
 button#submit-btn {
     width: 100%;
-    padding: 12px;
-    background-color: var(--accent);
-    color: white;
-    border: none;
-    border-radius: 6px;
+    padding: 0.85rem 1rem;
+    color: #fff;
     font-size: 1rem;
     font-weight: 600;
+    font-family: inherit;
+    letter-spacing: 0.01em;
     cursor: pointer;
-    transition: background-color 0.2s;
+    background: linear-gradient(180deg, rgba(96, 165, 250, 0.85), rgba(59, 130, 246, 0.85));
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: var(--radius-md);
+    box-shadow:
+        0 8px 20px rgba(59, 130, 246, 0.30),
+        inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    transition: transform 0.15s, box-shadow 0.2s, filter 0.2s, background 0.2s;
 }
-button#submit-btn:disabled { background-color: #334155; cursor: not-allowed; }
-button#submit-btn:hover:not(:disabled) { background-color: #2563eb; }
 
-.hidden { display: none !important; }
+button#submit-btn:hover:not(:disabled) {
+    filter: brightness(1.1);
+    transform: translateY(-1px);
+    box-shadow:
+        0 12px 26px rgba(59, 130, 246, 0.40),
+        inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+button#submit-btn:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+button#submit-btn:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+}
+
+button#submit-btn:disabled {
+    cursor: not-allowed;
+    color: rgba(255, 255, 255, 0.55);
+    background: var(--glass-bg-soft);
+    border-color: var(--glass-border-soft);
+    box-shadow: var(--glass-highlight);
+}
+
+/* ---------- States ---------- */
+
+.hidden {
+    display: none !important;
+}
 
 .success-text {
-    color: #10b981;
-    font-weight: bold;
-    font-size: 1.2rem;
-    margin-bottom: 1rem;
+    margin-bottom: 0.9rem;
+    color: var(--success);
+    font-size: 1.35rem;
+    font-weight: 700;
+    text-shadow: 0 2px 12px rgba(52, 211, 153, 0.35);
 }
 
 .error-box {
-    color: #ef4444;
-    background-color: rgba(239, 68, 68, 0.1);
-    border: 1px solid #ef4444;
-    padding: 10px;
-    border-radius: 6px;
+    max-height: 150px;
     margin-bottom: 1rem;
+    padding: 0.7rem 0.9rem;
+    overflow-y: auto;
+    color: #fecaca;
     font-size: 0.85rem;
+    line-height: 1.4;
     text-align: left;
     word-break: break-word;
-    max-height: 150px;
-    overflow-y: auto;
+    background: rgba(239, 68, 68, 0.14);
+    border: 1px solid rgba(248, 113, 113, 0.55);
+    border-radius: var(--radius-md);
 }
 
-/* Logged-in message */
+/* ---------- Logged-in message ---------- */
+
 #logged-in-message {
-    font-size: 1rem;
     margin-bottom: 1.5rem;
+    color: var(--text-main);
+    font-size: 1rem;
 }
 
 #logged-in-username {
@@ -129,17 +275,89 @@ button#submit-btn:hover:not(:disabled) { background-color: #2563eb; }
     font-weight: 600;
 }
 
-/* GitHub link */
+/* ---------- GitHub link ---------- */
+
 .github-link {
     position: fixed;
-    bottom: 20px;
     right: 20px;
-    color: #e2e8f0;
-    opacity: 0.6;
-    transition: opacity 0.2s, transform 0.2s;
+    bottom: 20px;
     z-index: 1000;
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    color: var(--text-main);
+    background: var(--glass-bg);
+    -webkit-backdrop-filter: blur(14px) saturate(150%);
+    backdrop-filter: blur(14px) saturate(150%);
+    border: 1px solid var(--glass-border);
+    border-radius: 50%;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35), var(--glass-highlight);
+    opacity: 0.75;
+    transition: opacity 0.2s, transform 0.2s;
 }
+
+.github-link svg {
+    width: 28px;
+    height: 28px;
+}
+
 .github-link:hover {
     opacity: 1;
-    transform: scale(1.1);
+    transform: scale(1.08);
 }
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 480px) {
+    .card {
+        padding: 2rem 1.25rem 1.5rem;
+    }
+    .github-link {
+        right: 14px;
+        bottom: 14px;
+        width: 46px;
+        height: 46px;
+    }
+}
+
+/* ---------- Respect reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+    .card {
+        animation: none;
+    }
+    * {
+        transition: none !important;
+    }
+}
+
+/* ==========================================================
+   Liquid glass (Chromium only)
+
+   liquid-glass.js adds data-liquid to an element once its SVG
+   refraction filter is ready, and sets backdrop-filter itself.
+   Other browsers never get the attribute, so they keep the
+   frosted glass above.
+   ========================================================== */
+
+.card[data-liquid] {
+    background: rgba(18, 22, 30, 0.40);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 34px;
+    box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.42),
+        0 4px 14px rgba(0, 0, 0, 0.25);
+}
+
+.github-link[data-liquid] {
+    background: rgba(18, 22, 30, 0.30);
+    border-color: rgba(255, 255, 255, 0.12);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+@media (max-width: 480px) {
+    .card[data-liquid] {
+        border-radius: 28px;
+    }
+    }
