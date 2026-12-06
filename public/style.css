@@ -166,12 +166,20 @@ input:focus {
 }
 
 cap-widget {
-    display: block;
+    /* flex (not block) so there is no stray gap under the widget */
+    display: flex;
+    align-self: flex-start;
     width: 100%;
 
-    /* the widget itself: see-through, same glass as the card */
+    /* The glass tint lives on this outer element. The widget's own
+       --cap-background must stay transparent: its label fade gradients
+       reuse that colour, and a translucent one stacks into a lighter
+       band behind the "Verify you're human" text. */
+    background: var(--glass-bg-soft);
+    border-radius: var(--radius-md);
+
     --cap-widget-width: 100%;
-    --cap-background: var(--glass-bg-soft);
+    --cap-background: transparent;
     --cap-border-color: var(--glass-border-soft);
     --cap-border-radius: var(--radius-md);
     --cap-color: var(--text-main);
@@ -360,4 +368,4 @@ button#submit-btn:disabled {
     .card[data-liquid] {
         border-radius: 28px;
     }
-    }
+}
