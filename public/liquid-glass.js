@@ -38,7 +38,7 @@
     /* ------------------------------------------------------
        2. Settings
        ------------------------------------------------------ */
-    const REFRACTIVE_INDEX = 5;                       // how strongly the glass bends light (1.5 = normal glass)
+    const REFRACTIVE_INDEX = 10;                       // how strongly the glass bends light (1.5 = normal glass)
     const SPECULAR_ANGLE = -60 * Math.PI / 180;         // where the light comes from
 
     // bezel     = width (px) of the curved rim that bends light
